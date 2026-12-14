@@ -1,0 +1,23 @@
+GET
+pm.test("Status 200",()=>pm.response.to.have.status(200));
+
+POST
+{
+  "title":"DevOps Lab Exam",
+  "body":"Testing POST via Docker",
+  "userID":1
+}
+pm.test("Status 201",()=>pm.response.to.have.status(201));
+pm.test("Check Title",()=>pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+PUT
+{
+  "title":"Batch 2025 DevOps Lab Exam",
+  "body":"Testing PUT via Docker",
+  "userID":1
+}
+pm.test("Status 200",()=>pm.response.to.have.status(200));
+pm.test("Check Update",()=>pm.expect(pm.response.json().title).to.eql("Batch 2025 DevOps Lab Exam"));
+
+DELETE
+pm.test("Status 200",()=>pm.response.to.have.status(200));
